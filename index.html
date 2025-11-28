@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerard Catalla - Digital Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0b1120;
+            color: #e5e7eb;
+        }
+
+        section {
+        background: #111a33; /* dark blue */
+        color: #e5e7eb;
+        }
+
+
+        /* NAVBAR */
+        header {
+            background: #0b1120;
+            padding: 15px 60px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: flex-end;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #e5e7eb;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            color: #a78bfa;
+        }
+        #bg-stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;          
+            background: #0b1120;  
+        }
+
+        #home {
+            min-height: 100vh;
+            background: transparent;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 10%;
+            position: relative; 
+        }
+
+        #home::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 0;
+        }
+
+        #home * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            max-width: 600px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            backdrop-filter: blur(4px);
+        }
+
+        .typewriter {
+            font-size: 24px;
+            font-weight: 500;
+            color: #c7d2fe;
+            height: 28px; 
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .typewriter, #typing {
+            line-height: 1.4;
+            padding-bottom: 10px;
+        }
+
+        .about-box p {
+            margin-top: 0 !important;
+            margin-bottom: 0;
+        }
+
+        .hero-text h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 57px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-text p {
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .hero-image img {
+            width: 300px;
+            height: 300x;
+            object-fit: cover;
+            border-radius: 60%;
+            border: 5px solid rgba(255,255,255,0.3);
+            box-shadow: 0px 0px 25px 8px rgba(140, 95, 255, 0.6);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 80px 10%;
+            background: #111a33; 
+            color: #e5e7eb;
+        }   
+
+
+        section h2 {
+            font-size: 36px;
+            text-align: left;
+            margin-bottom: 40px;
+            color: #c7d2fe;   
+            text-shadow: 0 0 20px rgba(199, 210, 254, 0.4);
+        }
+
+        #home .about-heading {
+            text-align: left;
+            margin-top: 20px;
+            background: linear-gradient(90deg, #8ab4ff, #b095ff);
+            -webkit-background-clip: text;
+            color: transparent;
+            font-size: 32px; 
+        }
+
+        .about-box {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 18px 22px;
+            border-radius: 10px;
+            backdrop-filter: blur(3px);
+            margin-top: 15px;
+        }
+
+        .about-box p {
+            font-size: 17px; 
+            line-height: 1.7;
+        }
+
+        .cert-grid, .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .cert-item, .project-item {
+            background: #0f172a;
+            color: #e5e7eb;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .cert-item:hover, .project-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .cert-item img,
+        .project-item img {
+            max-width: 100%;
+            max-height: 200px; 
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .timeline {
+            max-width: 600px;
+            margin: 0 auto;
+            border-left: 3px solid #6c63ff;
+            padding-left: 20px;
+            margin-left: 20px; 
+            margin-top: 25px;
+        }
+
+        .timeline-item {
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .disabled-link {
+            background: #ccc;
+            padding: 10px 18px;
+            border-radius: 8px;
+            color: #555;
+            pointer-events: none; 
+            text-decoration: none;
+            font-style: italic;
+            display: inline-block;
+            margin-top: 80px;   
+            margin-bottom: 80px; 
+            font-weight: 500;
+        }
+
+        #contact h2 {
+            text-align: center;
+        }
+
+        #contact form {
+            max-width: 500px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        #contact input,
+        #contact textarea {
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+        }
+
+        #contact button {
+            background: #6c63ff;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #contact button:hover {
+            opacity: 0.9;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 10% auto;
+            padding: 25px;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .close {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+<body>
+    <canvas id="bg-stars"></canvas>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#output">Output</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="hero-text">
+            <h1>Gerard O. Catalla</h1>
+
+            <p class="typewriter" id="typing"></p>
+            
+            <h2 class="about-heading">About Me</h2>
+            <div class=" about-box">
+            <p style="margin-top:15px;">
+                <strong> Brief description:</strong> Hard-working, motivated and passionate IT enthusiast getting ready to take the challenges of being an IT Student.
+            </p>
+            <p>
+                <strong> Course:</strong> Bachelor of Science in Information Technology (BSIT)
+            </p>
+            <p>
+                <strong> Year Level:</strong> First Year College
+            </p>
+            <p>
+                <strong> Enrolled at:</strong> Manuel S. Enverga University Foundation (MSEUF Lucena City)
+            </p>
+            <p> 
+               Mr. Gerard O. Catalla is a young individual who is continuously exploring new learnings and discovering new skills that will make him more competent in the field of technology. He is driven by curiosity, motivated by growth, and committed to building a strong foundation for his future career. Through his projects and outputs, he begins to understand how the fundamental principles and evolution of computing shape modern technology. By working on tasks such as simple applications, digital designs, and programming exercises, he experiences firsthand how computers process information, follow logical instructions, and transform ideas into real digital solutions. These outputs reflect his growing grasp of essential computing concepts and his steady progress in becoming a more skilled and confident IT learner.
+            </p>
+            </div>  
+        </div>
+
+        <div class="hero-image">
+            <img src="my-profile.jpg" alt="Your photo">
+        </div>
+    </section>
+
+
+    <section id="certificates">
+        <h2>Coursera Certificates</h2>
+        <div class="cert-grid">
+            <div class="cert-item" onclick="openModal('cert1')">
+                <img src="cert1.jpg" alt="Certificate 1">
+                <p>Course: Foundations of Computer Hardware and Storage</p>
+            </div>
+            <div class="cert-item" onclick="openModal('cert2')">
+                <img src="cert2.jpg" alt="Certificate 2">
+                <p>Course: AI Ethics, Responsible Use, and Creativity</p>
+            </div>
+            <div class="cert-item" onclick="openModal('cert3')">
+                <img src="cert3.jpg" alt="Certificate 3">
+                <p>Course: Programming for Everybody (Getting Started with Python)</p>
+            </div>
+            <div class="cert-item" onclick="openModal('cert4')">
+                <img src="cert4.jpg" alt="Certificate 4">
+                <p>Course: Build a Webpage with HTML and CSS</p>
+            </div>
+            <div class="cert-item" onclick="openModal('cert5')">
+                <img src="cert5.jpg" alt="Certificate 5">
+                <p>Course: Python Programming 1</p>
+            </div>
+            <!-- Add more cert-items as needed -->
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Accomplished Projects</h2>
+        <p> The following are the compilation of all my <strong>PROJECT</strong> from different subjects across my academic year:</p>
+        <div class="timeline">
+            <div class="timeline-item">2025 (MAY): MIT APP Inventor - Final Project from Practical Research</div>   
+            <div class="timeline-item">2025 (NOV): Hotel Reservation System - Final Project from Programming.</div>
+            <div class="timeline-item">2025 (NOV): Personal Digital Portfolio - Final Project from CP100/Coursera.</div>
+
+            
+            <!-- Add more milestones -->
+        </div>
+    </section>
+
+    <section id="output">
+        <h2>Project Outputs</h2>
+        <div class="project-grid">
+            <div class="project-item">
+                <h3>Python Project</h3>
+                <img src="output1.png" alt="Work">
+                <p>Description: My Final Project for CP101</p>
+            </div>
+            <div class="project-item">
+                <h3>Future Project</h3>
+                <a class="disabled-link">Soon to be available</a>
+                <p>This section is reserved for a future project that will be added soon.</p>
+            </div>
+            <!-- Add more projects -->
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <form id="contact-form">
+            <input type="text" placeholder="Name" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Message"></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+
+    <!-- Modal for certificates/projects -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <img id="modal-img" src="cert1.pdf" alt="certificate 1" style="display:block; max-width:100%; border-radius:10px;">
+            <div id="modal-pdf" style="display:none;">
+                <iframe id="pdf-frame" src="" style="width:100%; height:500px; border:none; border-radius:10px;"></iframe>
+            </div>
+
+            <p id="modal-text"></p>
+        </div>
+    </div>
+
+    <script>
+    const canvas = document.getElementById("bg-stars");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+   
+    const stars = [];
+    for (let i = 0; i < 80; i++) {
+        stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 2 + 0.5,
+            speed: Math.random() * 0.2 + 0.05
+        });
+    }
+
+    function animateStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        stars.forEach(star => {
+            ctx.beginPath();
+            ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(200, 200, 255, 0.8)";
+            ctx.fill();
+
+            star.y += star.speed;
+
+            
+            if (star.y > canvas.height) {
+                star.y = -5;
+                star.x = Math.random() * canvas.width;
+            }
+        });
+
+        requestAnimationFrame(animateStars);
+    }
+
+    animateStars();
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Modal functionality
+        function openModal(certId) {
+            const modal = document.getElementById('modal');
+            const modalImg = document.getElementById('modal-img');
+            const modalPDF = document.getElementById('modal-pdf');
+            const pdfFrame = document.getElementById('pdf-frame');
+            const modalText = document.getElementById('modal-text');
+
+           
+            modalImg.style.display = "none";
+            modalPDF.style.display = "none";
+            modalText.textContent = "";
+
+            if (certId === 'cert1') {
+                modalPDF.style.display = "block";
+                pdfFrame.src = "cert1.pdf";  
+                modalText.textContent = "Course: Foundations of Computer Hardware and Storage";
+            }
+
+            if (certId === 'cert2') {
+                
+                modalPDF.style.display = "block";
+                pdfFrame.src = "cert2.pdf";  
+                modalText.textContent = "Course: AI Ethics, Responsible Use, and Creativity";
+
+            }if (certId === 'cert3') {
+                
+                modalPDF.style.display = "block";
+                pdfFrame.src = "cert3.pdf";  
+                modalText.textContent = "Course: Programming for Everybody (Getting Started with Python)";
+            }
+
+            if (certId === 'cert4') {
+    
+                modalPDF.style.display = "block";
+                pdfFrame.src = "cert4.pdf"; 
+                modalText.textContent = "Course: Build a Webpage with HTML and CSS";
+            }
+
+            if (certId === 'cert5') {
+                modalPDF.style.display = "block";
+                pdfFrame.src = "cert5.pdf"; 
+                modalText.textContent = "Course: Python Programming 1";
+            }
+
+        modal.style.display = 'block';
+    }
+
+
+        document.querySelector('.close').onclick = function() {
+            document.getElementById('modal').style.display = 'none';
+        };
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('modal')) {
+                document.getElementById('modal').style.display = 'none';
+            }
+        };
+
+        // Form submission (basic alert; integrate with backend if needed)
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message!');
+        });
+
+        let text = "IT Student";
+        let index = 0;
+
+        function typeEffect() {
+            if (index < text.length) {
+                document.getElementById("typing").innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeEffect, 80);
+            }
+        }
+
+        typeEffect();
+    </script>
+</body>
+</html>
